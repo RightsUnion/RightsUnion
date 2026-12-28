@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcfbf7">
+<link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://bmywhcqqjhjqfcxcsjgs.supabase.co" crossorigin>
+<script>
+// Start the first anonymous read before waiting for the styles and scripts.
+{
+ const path=location.hash.slice(1)
+ const match=path.match(/^([1-9][0-9]{0,9})(\/supporters)?$/)
+ if(location.origin==='https://rightsunion.github.io'&&(match||!path||path==='home')){
+  const url=new URL('functions/v1/topics',document.querySelector('link[rel=preconnect]').href).href
+  const id=match?.[1]
+  const action=match?(match[2]?'supporters':'view'):'list'
+  window.publicStart={url,action,id,response:fetch(url,{
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+   body:JSON.stringify({action,id}),signal:AbortSignal.timeout(14000)
+  }).catch(()=>null)}
+ }
+}
+</script>
+<link rel="preload" href="./vendor/serif/ru-journal.woff2" as="font" type="font/woff2" crossorigin>
+<title>维权联盟 · RightsUnion</title>
+<link rel="stylesheet" href="./style.css?edition9">
+<link rel="stylesheet" href="./article.css?edition3">
+<script src="./config.js?edition3" defer></script>
+<script src="./art.js?edition6" defer></script>
+<script src="./client.js?edition7" defer></script>
+<script src="./article.js?edition7" defer></script>
+<script src="./tip-images.js?edition7" defer></script>
+<script src="./intake.js?edition8" defer></script>
+<script src="./tip-editor.js?edition6" defer></script>
+<script src="./supporters.js?edition6" defer></script>
+<script src="./news.js?edition7" defer></script>
+<script src="./app.js?edition10" defer></script>
+</head>
+<body>
+<header class="mast">
+ <div class="mastInner frame">
+  <a class="brand" href="#home"><img src="./logo.svg" width="58" height="46" alt=""><span>维权联盟<small>RightsUnion</small></span></a>
+  <nav id="nav" aria-label="主要导航">
+   <a href="#home">专题</a><a href="#saved">收藏</a><a href="#about">关于</a>
+  </nav>
+  <div class="accountArea">
+   <button id="glass" aria-expanded="false" aria-label="搜索专题" aria-controls="searchBox"></button>
+   <a href="#new" class="primary" id="post" aria-label="发起专题"><span>发起专题</span></a>
+   <div id="account"></div>
+   <button id="menu" aria-expanded="false" aria-label="展开菜单" aria-controls="nav"></button>
+  </div>
+ </div>
+ <div class="frame" id="searchBox" hidden>
+  <input type="search" placeholder="搜索专题、关键词" aria-label="搜索专题" id="query">
+  <button id="searchClose">取消</button>
+ </div>
+</header>
+<main id="main" class="frame" tabindex="-1">
+ <div class="feedPlaceholder" role="status" aria-busy="true" aria-label="载入专题">
+  <div class="bone"></div>
+  <div class="feedGhost"><div class="lines"><i></i><i></i><i></i><i></i></div><div class="bone"></div></div>
+  <div class="feedGhost"><div class="lines"><i></i><i></i><i></i><i></i></div><div class="bone"></div></div>
+ </div>
+ <noscript>请启用 JavaScript 查看专题。</noscript>
+</main>
+<footer class="frame foot"><a href="#home">维权联盟 <span>RightsUnion</span></a><a href="#about">关于与隐私</a></footer>
+</body></html>

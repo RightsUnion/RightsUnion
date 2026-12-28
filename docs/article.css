@@ -1,0 +1,128 @@
+.topicCover{display:block;object-fit:cover;width:100%;aspect-ratio:16/9;background:var(--tint) center/cover no-repeat}
+.failedImage{cursor:pointer;color:var(--muted);background-color:var(--tint);font:15px var(--sans)}
+.titlePart{display:inline-block;max-width:100%;vertical-align:top}
+.article{margin-top:26px;line-height:1.97;font-size:18px;color:#312f2a;overflow-wrap:anywhere}
+.article :is(p,li,blockquote){font-size:inherit;line-height:inherit;color:inherit;white-space:pre-wrap;line-break:strict;margin:0 0 1.05em}
+.article h2,.article h3{color:var(--ink);font-size:25px;line-height:1.5;margin:1.6em 0 .7em}
+.article h2{padding-left:16px;border-left:5px solid var(--red)}
+.article h3{font-size:21px}
+.article blockquote{border-left:3px solid var(--red);background:var(--tint);color:#4d473f;padding:12px 20px;margin:20px 0}
+.article :is(ol,ul){padding-left:1.8em}
+.article li{margin:.62em 0}
+.article li::marker{color:var(--red);font-weight:600}
+.article a{color:#9b2219;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.article a:hover{text-decoration-thickness:2px}
+.article .outside{font-size:15px;text-decoration:none}
+.align-center{text-align:center}.align-right{text-align:right}
+.article figure{margin:24px 0}
+.article .narrow{width:66%;margin:24px auto}
+.photos{display:flex;gap:14px;align-items:flex-start}
+.photos>*{flex:1;min-width:0}
+.photos img,.reader>img{display:block;width:100%}
+.zoomPhoto{cursor:zoom-in}
+.article figcaption{font-size:14px;color:var(--muted);text-align:center;margin:8px 0 0}
+.request{margin:30px 0 16px;border-top:1px solid var(--line)}
+.reader{width:min(900px,96vw);padding:0 22px 14px;overflow-wrap:anywhere}
+.readerHead{margin-bottom:16px;padding-block:16px}
+.readerHead button{font-size:15px}
+.reader .headline{padding:12px 0 15px;margin-bottom:20px}
+.reader .headline h1{font-size:35px;margin-bottom:9px}
+.reader:has(.lightbox){width:min(1100px,96vw)}
+.lightbox{max-height:calc(90dvh - 150px);overflow:auto;background:var(--tint);overscroll-behavior:contain}
+.lightbox button{display:block;width:100%;cursor:zoom-in}
+.lightbox img{display:block;margin:auto;max-width:100%;max-height:calc(90dvh - 150px)}
+.lightbox.enlarged button{cursor:zoom-out;width:200%}
+.lightbox.enlarged img{width:100%;max-height:none}
+.photoNav{display:flex;align-items:center;justify-content:center;gap:22px;padding:9px;color:var(--red)}
+.photoNav button{padding:6px 10px}
+.photoNav span{font-size:13px;color:var(--muted)}
+
+/* Quill is only loaded on the create and edit routes. */
+#compose{grid-template-columns:minmax(0,2.5fr) minmax(272px,1fr);align-items:start;gap:4%;margin-top:28px}
+#compose section,.writeArea,.settings{min-width:0}
+.settings{position:sticky;top:calc(var(--bar) + 25px);display:grid;padding-left:10%;gap:18px;border-left:1px solid var(--line)}
+.settings h2{font-size:23px}
+.settings p{font-size:14px;color:var(--muted)}
+.settings textarea{height:115px}
+#compose .sectionLabel{margin:20px 0 9px}
+.photoPicker{position:relative;min-width:0}
+.photoPicker label{display:grid;place-items:center;min-height:128px;color:var(--muted)}
+.photoPicker label span{display:grid;justify-items:center;gap:5px;font-weight:400;pointer-events:none}
+.photoPicker label span svg{width:23px;height:23px}
+.photoPicker img{max-height:310px;object-fit:contain;pointer-events:none;width:100%}
+.coverPicker img{max-height:340px;aspect-ratio:16/9}
+.photoPicker:has(img:not([hidden])) label span,.photoPicker>button{position:absolute;background:#181713db;color:white;padding:5px 10px;font-size:13px;border-radius:2px;top:9px;right:9px}
+.photoPicker:has(img:not([hidden])) label span{left:9px;right:auto}
+.photoPicker small:not(:empty){display:block;margin-top:5px}
+.piece{border:1px solid #bdb9b1;border-radius:3px;margin-bottom:16px;scroll-margin-block:calc(var(--bar) + 20px) 30px}
+.pieceHead,.insertBar,.publish{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pieceHead{background:var(--tint);color:#525048;border-bottom:1px solid var(--line);padding:5px 14px;font-size:14px}
+.pieceHead span{margin-right:auto}
+.pieceHead button{padding:3px 6px;min-width:30px;min-height:32px}
+.pieceHead [data-command=inline]{color:var(--red)}
+.pieceHead [data-command=up],.pieceHead [data-command=down]{font-size:17px}
+.pieceStatus:not(:empty){display:block;padding:8px 14px}
+.piece .photos{margin:14px}
+#compose input.caption{margin:14px;width:calc(100% - 28px)}
+.editor .narrowChoice{display:inline-block;margin:0 14px 12px;color:var(--muted);cursor:pointer;font-size:14px}
+.insertBar{gap:9px}
+.insertBar button{padding:8px 13px;border-radius:3px;font-size:15px;border:1px solid #bdb9b1}
+.insertBar button:hover{border-color:var(--red)}
+.publish{display:grid;gap:10px}
+#compose .formatBar{position:sticky;top:calc(var(--bar) - 1px);z-index:1;background:var(--paper)}
+#compose .ql-toolbar.ql-snow{border:0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:3px;flex-wrap:wrap;padding:7px}
+#compose .ql-toolbar.ql-snow::after{display:none}
+#compose .ql-toolbar button{width:32px;height:30px;border-radius:2px}
+#compose .ql-toolbar button:hover,#compose .ql-toolbar button.ql-active{background:#efe4db;color:var(--red)}
+#compose .ql-toolbar :is(button:hover,button.ql-active) .ql-stroke{stroke:var(--red)}
+#compose .ql-toolbar :is(button:hover,button.ql-active) .ql-fill{fill:var(--red)}
+#compose .ql-container{border:0;height:auto;font:16px/1.82 var(--sans)}
+#compose .ql-editor{min-height:230px;padding:16px;overflow:visible;line-height:1.8;scroll-padding-top:100px}
+#compose .ql-editor.ql-blank::before{font-style:normal;color:#857f77}
+#compose .ql-editor :is(p,li,h2,h3,blockquote){scroll-margin-block:calc(var(--bar) + 90px) 85px}
+#compose .ql-editor p{margin-bottom:.5em}
+#compose .ql-editor h2{font-size:23px}
+#compose .ql-editor h3{font-size:19px}
+#compose .ql-editor em{font-style:italic;color:inherit}
+#compose .ql-editor a,.ql-snow a{color:var(--red)}
+#compose .ql-tooltip{z-index:2;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 18px #24160318;white-space:normal;width:min(345px,94%);font-size:14px}
+#compose .ql-tooltip::before{content:'链接'}
+#compose .ql-tooltip a.ql-action::after{content:'修改'}
+#compose .ql-tooltip.ql-editing a.ql-action::after{content:'保存'}
+#compose .ql-tooltip a.ql-remove::before{content:'移除'}
+#compose .ql-tooltip input[type=text]{display:none}
+#compose .ql-tooltip.ql-editing input[type=text]{display:inline-block;width:min(58%,200px);padding:4px 7px;margin:0 3px;height:34px}
+#compose :is(input,textarea){scroll-margin-block:calc(var(--bar) + 35px) 100px}
+@media(max-width:920px){
+ #compose{grid-template-columns:minmax(0,1fr);gap:27px}
+ .settings{position:static;padding:19px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));border:0;border-top:1px solid var(--line)}
+ .settings label:has(textarea){grid-column:1/-1;grid-row:3}
+ .settings h2,.settings p,.settings output,.publish{grid-column:1/-1}
+ .publish{grid-template-columns:1fr 1fr}
+}
+@media(max-width:740px){
+ .article{font-size:17px;line-height:1.9;margin-top:18px}
+ .article h2,.article h3{line-height:1.45;font-size:22px}
+ .article h3{font-size:19px}
+ .article .narrow{width:100%}
+ .article figure .photos:has(> :nth-child(2)){display:grid;gap:10px}
+ .article figure{margin:20px 0}
+ .article figcaption{font-size:13px}
+ .reader{padding:0 15px 10px}
+ .reader .headline h1{font-size:24px}
+ .readerHead{padding-block:12px}
+ #compose{margin-top:18px}
+ #compose .ql-toolbar.ql-snow{padding:5px;gap:2px;justify-content:space-evenly}
+ #compose .ql-toolbar button{width:12.9%;max-width:40px;height:34px;padding:5px 7px;display:flex;justify-content:center}
+ #compose .ql-toolbar button svg{width:20px;height:20px}
+ #compose .ql-editor{min-height:165px}
+ #compose .ql-editor :is(p,li,h2,h3,blockquote){scroll-margin-top:165px}
+ .pieceHead{gap:8px;padding:6px 10px}
+ .pieceHead button{min-width:32px;padding:4px;min-height:32px}
+ .piece .photos{gap:10px;margin:11px}
+ .photoPicker:has(img:not([hidden])) label span,.photoPicker>button{padding:3px 6px;top:4px;right:4px;font-size:12px}
+ .photoPicker:has(img:not([hidden])) label span{left:4px;right:auto}
+ .settings{display:flex;flex-direction:column;gap:15px}
+ .insertBar button{padding:8px 10px;font-size:14px}
+ .settings input[type=date]{appearance:none}
+}
